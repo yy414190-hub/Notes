@@ -61,20 +61,9 @@ function renderTrash(){
 }
 function openTrash(){purge();updateBadge();renderTrash();$('trashView').classList.add('open')}
 function closeTrash(){$('trashView').classList.remove('open')}
-function openNote(id){
-  cur=notes.find(n=>n.id===id);
-  $('title').value=cur.title;$('body').value=cur.body;
-  $('status').textContent='';
-  $('editor').classList.add('open');
-}
 function newNote(){
   const n={id:uid(),title:'',body:'',time:Date.now()};
   notes.unshift(n);openNote(n.id);$('body').focus();
-}
-function commit(){
-  if(!cur)return;
-  cur.title=$('title').value;cur.body=$('body').value;cur.time=Date.now();
-  save();$('status').textContent='تم الحفظ';
 }
 function change(){
   $('status').textContent='جاري الحفظ...';
@@ -107,3 +96,48 @@ $('emptyBtn').onclick=()=>{if(confirm('إفراغ سلة المحذوفات نه
 $('title').oninput=change;$('body').oninput=change;$('search').oninput=render;
 setTheme(localStorage.getItem('theme')||'light');
 purge();updateBadge();render();
+function openNote(id){
+  cur=notes.find(n=>n.id===id);sel=null;
+  $('title').value=cur.title;
+  if(cur.html)$('body').innerHTML=cur.html;else $('body').textContent=cur.body;
+  $('status').textContent='';
+  $('editor').classList.add('open');
+}
+function commit(){
+  if(!cur)return;
+  const b=$('body');
+  cur.title=$('title').value;cur.body=b.innerText.trim()?b.innerText:'';cur.html=b.innerHTML;cur.time=Date.now();
+  save();$('status').textContent='تم الحفظ';
+}
+const COLORS=['#ef4444','#f97316','#eab308','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899'];
+let sel=null;
+document.addEventListener('selectionchange',()=>{
+  const s=getSelection();
+  if(s.rangeCount&&$('body').contains(s.anchorNode))sel=s.getRangeAt(0).cloneRange();
+});
+function focusBody(){
+  $('body').focus();
+  if(sel){const s=getSelection();s.removeAllRanges();s.addRange(sel)}
+}
+function applyColor(c){
+  focusBody();
+  document.execCommand('styleWithCSS',false,true);
+  document.execCommand('foreColor',false,c);
+  change();
+}
+function clearColor(){focusBody();document.execCommand('removeFormat');change()}
+const tools=$('tools2');
+const lbl=document.createElement('span');lbl.className='lbl';lbl.textContent='لوّن النص:';tools.append(lbl);
+COLORS.forEach(c=>{
+  const b=document.createElement('button');b.className='sw';b.style.background=c;
+  b.setAttribute('aria-label',c);b.onclick=()=>applyColor(c);tools.append(b);
+});
+const pick=document.createElement('input');pick.type='color';pick.id='custom';pick.value='#ff0000';
+pick.onchange=()=>applyColor(pick.value);tools.append(pick);
+const rs=document.createElement('button');rs.id='resetColor';rs.textContent='إزالة اللون';rs.onclick=clearColor;tools.append(rs);
+tools.addEventListener('mousedown',e=>{if(e.target.id!=='custom')e.preventDefault()});
+$('body').addEventListener('paste',e=>{
+  e.preventDefault();
+  document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));
+});
+$('body').addEventListener('input',()=>{if(!$('body').innerText.trim())$('body').innerHTML=''});
