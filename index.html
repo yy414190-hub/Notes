@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملاحظاتي</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--text:#1c1e21;--muted:#6b7280;--accent:#2563eb}
+[data-theme="dark"]{--bg:#0f1115;--card:#1a1d23;--text:#e8eaed;--muted:#9aa0a6;--accent:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:var(--bg);color:var(--text);padding:16px;max-width:600px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+h1{margin:0;font-size:22px}
+button{border:0;cursor:pointer;font:inherit}
+#theme{background:var(--card);color:var(--text);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+textarea{width:100%;min-height:90px;padding:12px;border-radius:12px;border:1px solid var(--muted);background:var(--card);color:var(--text);font:inherit;resize:vertical}
+#add{width:100%;margin:8px 0 16px;padding:12px;border-radius:12px;background:var(--accent);color:#fff}
+.note{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}
+.note p{margin:0;white-space:pre-wrap;word-break:break-word}
+.del{background:none;color:var(--muted);font-size:22px}
+</style>
+</head>
+<body>
+<header>
+<h1>ملاحظاتي</h1>
+<button id="theme" aria-label="theme"></button>
+</header>
+<textarea id="text" placeholder="اكتب ملاحظتك هنا..."></textarea>
+<button id="add">إضافة</button>
+<div id="list"></div>
+<script>
+const SUN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+let notes=JSON.parse(localStorage.getItem('notes')||'[]');
+const list=document.getElementById('list');
+const text=document.getElementById('text');
+const tb=document.getElementById('theme');
+function save(){localStorage.setItem('notes',JSON.stringify(notes))}
+function render(){
+  list.innerHTML='';
+  notes.forEach((n,i)=>{
+    const d=document.createElement('div');d.className='note';
+    const p=document.createElement('p');p.textContent=n;
+    const b=document.createElement('button');b.className='del';b.textContent='×';
+    b.onclick=()=>{notes.splice(i,1);save();render()};
+    d.append(p,b);list.append(d);
+  });
+}
+document.getElementById('add').onclick=()=>{
+  const v=text.value.trim();
+  if(!v)return;
+  notes.unshift(v);text.value='';save();render();
+};
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  localStorage.setItem('theme',t);
+  tb.innerHTML=t==='dark'?SUN:MOON;
+}
+tb.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+setTheme(localStorage.getItem('theme')||'light');
+render();
+</script>
+</body>
+</html>
