@@ -43,3 +43,7 @@ h1{margin:0;font-size:24px}
 .sw{width:30px;height:30px;border-radius:50%;flex-shrink:0;border:2px solid var(--line)}
 #custom{width:34px;height:34px;padding:0;border:0;background:none;flex-shrink:0}
 #resetColor{font-size:13px;color:var(--muted);flex-shrink:0;padding:6px 10px;border:1px solid var(--line);border-radius:10px}
+#tools2{margin-bottom:0;border-bottom:0}
+.custom{width:34px;height:34px;padding:0;border:0;background:none;flex-shrink:0}
+.rst{font-size:13px;color:var(--muted);flex-shrink:0;padding:6px 10px;border:1px solid var(--line);border-radius:10px}
+#body [style*="background-color: rgb"]{color:#111;border-radius:4px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}

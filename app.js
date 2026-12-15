@@ -141,3 +141,23 @@ $('body').addEventListener('paste',e=>{
   document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));
 });
 $('body').addEventListener('input',()=>{if(!$('body').innerText.trim())$('body').innerHTML=''});
+const HL=['#fde047','#c98f05','#86efac','#7dd3fc','#f9a8d4','#fdba74','#c4b5fd','#fca5a5'];
+function applyBg(c){
+  focusBody();
+  document.execCommand('styleWithCSS',false,true);
+  document.execCommand('hiliteColor',false,c);
+  change();
+}
+function clearBg(){applyBg('transparent')}
+function buildRow(el,label,colors,apply,clear,clearText,def){
+  const l=document.createElement('span');l.className='lbl';l.textContent=label;el.append(l);
+  colors.forEach(c=>{
+    const b=document.createElement('button');b.className='sw';b.style.background=c;
+    b.setAttribute('aria-label',c);b.onclick=()=>apply(c);el.append(b);
+  });
+  const p=document.createElement('input');p.type='color';p.className='custom';p.value=def;
+  p.onchange=()=>apply(p.value);el.append(p);
+  const r=document.createElement('button');r.className='rst';r.textContent=clearText;r.onclick=clear;el.append(r);
+  el.addEventListener('mousedown',e=>{if(e.target.type!=='color')e.preventDefault()});
+}
+buildRow($('tools3'),'تظليل:',HL,applyBg,clearBg,'إزالة التظليل','#c98f05');
