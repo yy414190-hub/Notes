@@ -126,16 +126,6 @@ function applyColor(c){
   change();
 }
 function clearColor(){focusBody();document.execCommand('removeFormat');change()}
-const tools=$('tools2');
-const lbl=document.createElement('span');lbl.className='lbl';lbl.textContent='لوّن النص:';tools.append(lbl);
-COLORS.forEach(c=>{
-  const b=document.createElement('button');b.className='sw';b.style.background=c;
-  b.setAttribute('aria-label',c);b.onclick=()=>applyColor(c);tools.append(b);
-});
-const pick=document.createElement('input');pick.type='color';pick.id='custom';pick.value='#ff0000';
-pick.onchange=()=>applyColor(pick.value);tools.append(pick);
-const rs=document.createElement('button');rs.id='resetColor';rs.textContent='إزالة اللون';rs.onclick=clearColor;tools.append(rs);
-tools.addEventListener('mousedown',e=>{if(e.target.id!=='custom')e.preventDefault()});
 $('body').addEventListener('paste',e=>{
   e.preventDefault();
   document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));
@@ -149,15 +139,25 @@ function applyBg(c){
   change();
 }
 function clearBg(){applyBg('transparent')}
-function buildRow(el,label,colors,apply,clear,clearText,def){
-  const l=document.createElement('span');l.className='lbl';l.textContent=label;el.append(l);
-  colors.forEach(c=>{
+const PAL=['#ef4444','#f97316','#c98f05','#eab308','#22c55e','#06b6d4','#3b82f6','#8b5cf6','#ec4899'];
+let mode='text';
+function paint(c){if(mode==='text')applyColor(c);else applyBg(c)}
+function buildTools(){
+  const el=$('tools2');el.innerHTML='';
+  const seg=document.createElement('div');seg.className='seg';
+  const bt=document.createElement('button');bt.textContent='لون الخط';
+  const bh=document.createElement('button');bh.textContent='تظليل';
+  function setMode(m){mode=m;bt.classList.toggle('on',m==='text');bh.classList.toggle('on',m==='hl');el.classList.toggle('hl',m==='hl')}
+  bt.onclick=()=>setMode('text');bh.onclick=()=>setMode('hl');
+  seg.append(bt,bh);el.append(seg);
+  PAL.forEach(c=>{
     const b=document.createElement('button');b.className='sw';b.style.background=c;
-    b.setAttribute('aria-label',c);b.onclick=()=>apply(c);el.append(b);
+    b.setAttribute('aria-label',c);b.onclick=()=>paint(c);el.append(b);
   });
-  const p=document.createElement('input');p.type='color';p.className='custom';p.value=def;
-  p.onchange=()=>apply(p.value);el.append(p);
-  const r=document.createElement('button');r.className='rst';r.textContent=clearText;r.onclick=clear;el.append(r);
-  el.addEventListener('mousedown',e=>{if(e.target.type!=='color')e.preventDefault()});
+  const p=document.createElement('input');p.type='color';p.id='custom';p.value='#ff0000';
+  p.onchange=()=>paint(p.value);el.append(p);
+  const r=document.createElement('button');r.className='rst';r.textContent='مسح';r.onclick=clearColor;el.append(r);
+  el.addEventListener('mousedown',e=>{if(e.target.id!=='custom')e.preventDefault()});
+  setMode('text');
 }
-buildRow($('tools3'),'تظليل:',HL,applyBg,clearBg,'إزالة التظليل','#c98f05');
+buildTools();
