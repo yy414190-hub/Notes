@@ -230,3 +230,20 @@ bd.addEventListener('pointerup',()=>{
 bd.addEventListener('pointercancel',()=>{anchor=null;last=null});
 $('back').addEventListener('click',()=>setBrush(null));
 $('del').addEventListener('click',()=>setBrush(null));
+const _open=openNote,_trash=openTrash,_del=delNote;
+function popUi(){if(history.state&&history.state.ui)history.back()}
+openNote=function(id){_open(id);history.pushState({ui:'editor'},'')};
+openTrash=function(){_trash();history.pushState({ui:'trash'},'')};
+delNote=function(){
+  const was=$('editor').classList.contains('open');
+  _del();
+  if(was&&!$('editor').classList.contains('open'))popUi();
+};
+window.addEventListener('popstate',()=>{
+  if($('editor').classList.contains('open')){setBrush(null);closeEditor()}
+  else if($('trashView').classList.contains('open'))closeTrash();
+});
+$('back').onclick=()=>history.back();
+$('trashBack').onclick=()=>history.back();
+$('trashBtn').onclick=openTrash;
+$('del').onclick=delNote;
