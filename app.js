@@ -286,7 +286,7 @@ $('navQuran').onclick=()=>goTab('quran');
 $('navTasks').onclick=()=>goTab('tasks');
 $('fab').onclick=()=>{if(tab==='notes')newNote();else goTab('notes')};
 $('support').onclick=()=>{
-  if(SUPPORT_EMAIL==='yy414190@gmail.com'){toast('لم يُضبط بريد الدعم بعد');return}
+  if(SUPPORT_EMAIL.length<5){toast('لم يُضبط بريد الدعم بعد');return}
   location.href='mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('دعم تطبيق ملاحظاتي');
 };
 showTab('notes');
