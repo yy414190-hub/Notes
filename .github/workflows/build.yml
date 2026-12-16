@@ -33,6 +33,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
           cd ..
+          export KEY_PASS=$(printf %s "$KEY_PASS" | tr -d '[:space:]')
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in notes.p12.enc -out notes.p12 -pass env:KEY_PASS
           APK=android/app/build/outputs/apk/debug/app-debug.apk
           SIGNER=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner
