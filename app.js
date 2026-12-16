@@ -26,22 +26,6 @@ function toTrash(n){
   trash.unshift({...n,deletedAt:Date.now()});
   save();updateBadge();toast('نُقلت إلى المحذوفات');
 }
-function render(){
-  const q=$('search').value.trim().toLowerCase();
-  const l=$('list');l.innerHTML='';
-  const f=notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(q)).sort((a,b)=>b.time-a.time);
-  if(!f.length){l.innerHTML='<div class="empty">'+(q?'لا توجد نتائج':'لا توجد ملاحظات بعد، اضغط + لإضافة أول ملاحظة')+'</div>';return}
-  f.forEach(n=>{
-    const d=document.createElement('div');d.className='note';
-    const c=document.createElement('div');c.className='cnt';
-    const h=document.createElement('h3');h.textContent=n.title||'بدون عنوان';
-    const p=document.createElement('p');p.textContent=n.body;
-    const s=document.createElement('small');s.textContent=fmt(n.time);
-    const x=document.createElement('button');x.className='mini';x.innerHTML=I.trash;
-    x.onclick=e=>{e.stopPropagation();toTrash(n);render()};
-    c.append(h,p,s);d.append(c,x);d.onclick=()=>openNote(n.id);l.append(d);
-  });
-}
 function renderTrash(){
   const l=$('trashList');l.innerHTML='';
   $('emptyBtn').style.display=trash.length?'':'none';
@@ -247,3 +231,63 @@ $('back').onclick=()=>history.back();
 $('trashBack').onclick=()=>history.back();
 $('trashBtn').onclick=openTrash;
 $('del').onclick=delNote;
+Object.assign(I,{
+chev:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+support:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="14" width="4" height="6" rx="1.5"/><rect x="17.5" y="14" width="4" height="6" rx="1.5"/><path d="M19.5 20c0 1.5-2 2-5 2"/></svg>',
+book:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C5 4.2 8.5 4.5 12 7c3.5-2.5 7-2.8 10-1.5V19c-3-1.3-6.5-1-10 1.5C8.5 18 5 17.7 2 19z"/><path d="M12 7v13.5"/></svg>',
+tasks:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h3"/><path d="M9.5 16.5l1.6 1.6 3.2-3.2"/></svg>'
+});
+const openIds=new Set();
+function titleOf(n){return (n.title||'').trim()||(n.body||'').split('\n')[0].slice(0,40)||'بدون عنوان'}
+function render(){
+  const q=$('search').value.trim().toLowerCase();
+  const l=$('list');l.innerHTML='';
+  const f=notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(q)).sort((a,b)=>b.time-a.time);
+  if(!f.length){l.innerHTML='<div class="empty">'+(q?'لا توجد نتائج':'لا توجد ملاحظات بعد، اضغط + لإضافة أول ملاحظة')+'</div>';return}
+  f.forEach(n=>{
+    const d=document.createElement('div');d.className='card'+(openIds.has(n.id)?' open':'');
+    const h=document.createElement('div');h.className='chead';
+    const t=document.createElement('span');t.className='ctitle';t.textContent=titleOf(n);
+    const c=document.createElement('span');c.className='chev';c.innerHTML=I.chev;
+    h.append(t,c);
+    h.onclick=()=>{d.classList.toggle('open');if(d.classList.contains('open'))openIds.add(n.id);else openIds.delete(n.id)};
+    const cb=document.createElement('div');cb.className='cbody';
+    const tx=document.createElement('div');tx.className='ctext';
+    if(n.html)tx.innerHTML=n.html;else tx.textContent=n.body;
+    const s=document.createElement('small');s.textContent=fmt(n.time);
+    const a=document.createElement('div');a.className='acts';
+    const e=document.createElement('button');e.className='btn';e.textContent='تعديل';e.onclick=()=>openNote(n.id);
+    const x=document.createElement('button');x.className='btn red';x.textContent='حذف';x.onclick=()=>{toTrash(n);render()};
+    a.append(e,x);cb.append(tx,s,a);d.append(h,cb);l.append(d);
+  });
+}
+const SUPPORT_EMAIL='yy414190@gmail.com';
+let tab='notes';
+function showTab(t){
+  tab=t;
+  [['notes','home'],['quran','quranPage'],['tasks','tasksPage']].forEach(p=>$(p[1]).classList.toggle('show',p[0]===t));
+  $('navQuran').classList.toggle('on',t==='quran');
+  $('navTasks').classList.toggle('on',t==='tasks');
+}
+function goTab(t){
+  if(t===tab)return;
+  if(t==='notes'){
+    if(history.state&&history.state.ui==='tab')history.back();else showTab('notes');
+  }else{
+    showTab(t);
+    if(!(history.state&&history.state.ui==='tab'))history.pushState({ui:'tab'},'');
+  }
+}
+window.addEventListener('popstate',()=>{
+  if(!$('editor').classList.contains('open')&&!$('trashView').classList.contains('open')&&tab!=='notes')showTab('notes');
+});
+$('support').innerHTML=I.support;$('navQuran').innerHTML=I.book;$('navTasks').innerHTML=I.tasks;
+$('navQuran').onclick=()=>goTab('quran');
+$('navTasks').onclick=()=>goTab('tasks');
+$('fab').onclick=()=>{if(tab==='notes')newNote();else goTab('notes')};
+$('support').onclick=()=>{
+  if(SUPPORT_EMAIL==='yy414190@gmail.com'){toast('لم يُضبط بريد الدعم بعد');return}
+  location.href='mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('دعم تطبيق ملاحظاتي');
+};
+showTab('notes');
+render();

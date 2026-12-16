@@ -57,3 +57,20 @@ h1{margin:0;font-size:24px}
 .ctools.on .stop{display:block}
 .sw.act{outline:3px solid var(--accent);outline-offset:2px}
 .rst.act{background:var(--accent);color:#fff}
+.page{display:none;padding:16px 16px 110px;max-width:600px;margin-inline:auto}
+.page.show{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.08);overflow:hidden}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px;cursor:pointer}
+.ctitle{min-width:0;font-size:17px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chev{color:var(--muted);display:flex;transition:transform .2s;flex-shrink:0}
+.card.open .chev{transform:rotate(180deg)}
+.cbody{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
+.card.open .cbody{display:block}
+.ctext{padding-top:12px;white-space:pre-wrap;word-break:break-word;font-size:15px}
+.cbody small{display:block;margin-top:10px;color:var(--muted);font-size:12px}
+.cbody [style*="background-color: rgb"]{color:#111;border-radius:4px;padding:0 3px}
+.nav{position:fixed;bottom:12px;left:16px;right:16px;max-width:568px;margin:0 auto;height:64px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 16px rgba(0,0,0,.2);display:flex;justify-content:space-around;align-items:center;z-index:5}
+.navb{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.navb.on{color:var(--accent)}
+.nav #fab{position:relative;bottom:auto;inset-inline-end:auto;top:-18px}
+#toast{bottom:104px}

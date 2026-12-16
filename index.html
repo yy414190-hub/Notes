@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ملاحظاتي</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
-<div id="home">
+<div id="home" class="page show">
 <header>
 <h1>ملاحظاتي</h1>
 <div class="tools">
+<button class="icon" id="support" aria-label="support"></button>
 <button class="icon" id="trashBtn" aria-label="trash"></button>
 <button class="icon" id="theme" aria-label="theme"></button>
 </div>
@@ -18,7 +19,13 @@
 <input id="search" placeholder="ابحث في ملاحظاتك...">
 <div id="list"></div>
 </div>
+<div id="quranPage" class="page"><h1>القرآن الكريم</h1><div class="empty">قريباً</div></div>
+<div id="tasksPage" class="page"><h1>المهام</h1><div class="empty">قريباً</div></div>
+<nav class="nav">
+<button class="navb" id="navTasks" aria-label="tasks"></button>
 <button id="fab" aria-label="new"></button>
+<button class="navb" id="navQuran" aria-label="quran"></button>
+</nav>
 <div id="editor">
 <div class="bar">
 <button class="icon" id="back" aria-label="back"></button>
@@ -39,6 +46,6 @@
 <div id="trashList"></div>
 </div>
 <div id="toast"></div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
