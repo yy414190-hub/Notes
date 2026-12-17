@@ -79,7 +79,7 @@ $('trashBtn').onclick=openTrash;$('trashBack').onclick=closeTrash;
 $('emptyBtn').onclick=()=>{if(confirm('إفراغ سلة المحذوفات نهائياً؟')){trash=[];save();updateBadge();renderTrash()}};
 $('title').oninput=change;$('body').oninput=change;$('search').oninput=render;
 setTheme(localStorage.getItem('theme')||'light');
-purge();updateBadge();render();
+purge();updateBadge();
 function openNote(id){
   cur=notes.find(n=>n.id===id);sel=null;
   $('title').value=cur.title;
