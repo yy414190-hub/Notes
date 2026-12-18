@@ -216,6 +216,7 @@ $('rNext').onclick=()=>{if(cs<114){dirty=true;openReader(cs+1,0,true)}};
 rb.addEventListener('scroll',()=>{if(Date.now()>ignoreUntil)dirty=true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)savePos()});
 function backStep(){
+  if(window.extraBack&&window.extraBack())return true;
   if(rd.classList.contains('open')){closeReader();return true}
   if($('editor').classList.contains('open')){setBrush(null);closeEditor();return true}
   if($('trashView').classList.contains('open')){closeTrash();return true}
