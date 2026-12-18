@@ -135,3 +135,10 @@ h1{margin:0;font-size:24px}
 .srow .sinfo{font-size:12px}
 .sn{width:38px;height:38px}
 .sn::before,.sn::after{inset:6px}
+.autorow{display:flex;justify-content:space-between;align-items:center;margin:0 4px 12px;font-size:14px;color:var(--muted)}
+#qauto{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;outline:none;cursor:pointer;transition:background .2s}
+#qauto::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+#qauto:checked{background:var(--accent)}
+#qauto:checked::after{transform:translateX(-18px)}
+.lastcard{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lx{color:#fff;font-size:18px;padding:0 6px;opacity:.9}

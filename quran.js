@@ -27,13 +27,6 @@ const rd=document.createElement('div');rd.id='reader';
 rd.innerHTML='<div class="bar"><button class="icon" id="readerBack" aria-label="back"></button><h2 id="rtitle"></h2><div class="fsz"><button class="icon" id="fMinus"><span style="font-size:14px">A</span></button><button class="icon" id="fPlus"><span style="font-size:22px">A</span></button></div></div><div id="rbody"></div>';
 document.body.append(rd);
 $('readerBack').innerHTML=I.back;
-function renderLast(){
-  const l=getLast(),el=$('lastRead');el.innerHTML='';
-  if(!l)return;
-  const d=document.createElement('div');d.className='lastcard';
-  d.textContent='تابع القراءة: سورة '+SN[l.s-1]+' - آية '+ar(l.a);
-  d.onclick=()=>openReader(l.s,l.a);el.append(d);
-}
 function renderQ(){
   const q=$('qsearch').value.trim(),l=$('qlist');
   l.innerHTML='';renderLast();
@@ -152,7 +145,7 @@ async function openReader(s,a,keep){
     sp.append((i===0&&strip?t.slice(bis.length).trim():t)+' ');
     const nm=document.createElement('span');nm.className='an';nm.textContent=ar(i+1);
     sp.append(nm);
-    sp.onclick=()=>{setLast(s,i+1);markLast(s);toast('تم حفظ موضع القراءة')};
+    sp.onclick=()=>toggleMark(s,i+1);
     p.append(sp,' ');
   });
   ri.append(p);
@@ -203,7 +196,8 @@ const _goToAyah=goToAyah,_goPage=goPage,_openReader=openReader;
 goToAyah=function(a){ignoreUntil=Date.now()+600;_goToAyah(a)};
 goPage=function(i,anim){_goPage(i,anim);if(anim!==false)dirty=true};
 openReader=async function(s,a,keep){await _openReader(s,a,keep);if(!keep)dirty=false};
-function savePos(){
+function savePos(manual){
+  if(!manual&&!autoOn())return 0;
   if(!rd.classList.contains('open'))return 0;
   const a=visAyah();
   if(!a)return 0;
@@ -216,7 +210,7 @@ function closeReader(){
 }
 const bk=document.createElement('button');bk.id='bmk';bk.setAttribute('aria-label','حفظ الموضع');bk.innerHTML=I.bmk;
 $('rpos').before(bk);
-bk.onclick=()=>{const a=savePos();if(a)toast('تم حفظ موضعك: آية '+ar(a))};
+bk.onclick=()=>{const a=savePos(true);if(a)toast('تم حفظ موضعك: آية '+ar(a))};
 $('rPrev').onclick=()=>{if(cs>1){dirty=true;openReader(cs-1,0,true)}};
 $('rNext').onclick=()=>{if(cs<114){dirty=true;openReader(cs+1,0,true)}};
 rb.addEventListener('scroll',()=>{if(Date.now()>ignoreUntil)dirty=true});
@@ -238,4 +232,27 @@ if(!localStorage.getItem('bdiag')){
   localStorage.setItem('bdiag','1');
   setTimeout(()=>toast(AppP?'اختبار: زر الرجوع تحت تحكم التطبيق':'اختبار: زر الرجوع بالوضع الافتراضي'),2000);
 }
+function autoOn(){return localStorage.getItem('qauto')!=='0'}
+function clearLast(){localStorage.removeItem('qlast');markLast(cs);renderLast()}
+function toggleMark(s,a){
+  const l=getLast();
+  if(l&&l.s===s&&l.a===a){clearLast();toast('أُلغي حفظ الموضع')}
+  else{setLast(s,a);markLast(s);toast('تم حفظ موضع القراءة')}
+}
+function renderLast(){
+  const l=getLast(),el=$('lastRead');el.innerHTML='';
+  if(!l)return;
+  const d=document.createElement('div');d.className='lastcard';
+  const t=document.createElement('span');
+  t.textContent='تابع القراءة: سورة '+SN[l.s-1]+' - آية '+ar(l.a);
+  const x=document.createElement('button');x.className='lx';x.setAttribute('aria-label','إلغاء الحفظ');x.textContent='✕';
+  x.onclick=e=>{e.stopPropagation();clearLast();toast('أُلغي حفظ الموضع')};
+  d.onclick=()=>openReader(l.s,l.a);d.append(t,x);el.append(d);
+}
+const row=document.createElement('label');row.className='autorow';
+const rt=document.createElement('span');rt.textContent='حفظ موضع القراءة تلقائياً';
+const cb=document.createElement('input');cb.type='checkbox';cb.id='qauto';cb.checked=autoOn();
+cb.onchange=()=>{localStorage.setItem('qauto',cb.checked?'1':'0');toast(cb.checked?'الحفظ التلقائي مفعّل':'الحفظ التلقائي متوقف، ويمكنك الحفظ بزر العلامة')};
+row.append(rt,cb);$('lastRead').after(row);
+renderLast();
 })();
