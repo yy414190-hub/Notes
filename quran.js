@@ -61,7 +61,6 @@ function markLast(s){
   $('rbody').querySelectorAll('.ay.mk').forEach(e=>e.classList.remove('mk'));
   if(l&&l.s===s){const e=$('rbody').querySelector('[data-a="'+l.a+'"]');if(e)e.classList.add('mk')}
 }
-function closeReader(){rd.classList.remove('open');renderLast()}
 window.addEventListener('popstate',e=>{if(rd.classList.contains('open')){closeReader();e.stopImmediatePropagation()}},true);
 $('readerBack').onclick=()=>history.back();
 $('fMinus').onclick=()=>setFont(qfont-2);
@@ -75,7 +74,7 @@ function surahCard(s){
   const d=document.createElement('div');d.className='srow';
   const a=document.createElement('span');a.className='sn';a.innerHTML='<b>'+ar(s)+'</b>';
   const m=document.createElement('div');m.className='smeta';
-  const n=document.createElement('div');n.className='sname';n.textContent='سورة '+SN[s-1];
+  const n=document.createElement('div');n.className='sname';n.textContent=SN[s-1];
   const i=document.createElement('div');i.className='sinfo';
   i.textContent=kind(s)+' • '+(Q&&Q[s]?ar(Q[s].length)+' آية':'');
   m.append(n,i);d.append(a,m);d.onclick=()=>openReader(s);return d;
@@ -198,4 +197,45 @@ rb.addEventListener('pointerup',e=>{
 rb.addEventListener('pointercancel',()=>{sx=null});
 rb.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 window.addEventListener('resize',()=>{if(rd.classList.contains('open')){const a=visAyah();layoutPages();goToAyah(a)}});
+Object.assign(I,{bmk:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-4-5 4z"/></svg>'});
+let dirty=false,ignoreUntil=0;
+const _goToAyah=goToAyah,_goPage=goPage,_openReader=openReader;
+goToAyah=function(a){ignoreUntil=Date.now()+600;_goToAyah(a)};
+goPage=function(i,anim){_goPage(i,anim);if(anim!==false)dirty=true};
+openReader=async function(s,a,keep){await _openReader(s,a,keep);if(!keep)dirty=false};
+function savePos(){
+  if(!rd.classList.contains('open'))return 0;
+  const a=visAyah();
+  if(!a)return 0;
+  setLast(cs,a);dirty=false;markLast(cs);return a;
+}
+function closeReader(){
+  const a=dirty?savePos():0;
+  rd.classList.remove('open');renderLast();
+  if(a)toast('حُفظ موضعك: سورة '+SN[cs-1]+' - آية '+ar(a));
+}
+const bk=document.createElement('button');bk.id='bmk';bk.setAttribute('aria-label','حفظ الموضع');bk.innerHTML=I.bmk;
+$('rpos').before(bk);
+bk.onclick=()=>{const a=savePos();if(a)toast('تم حفظ موضعك: آية '+ar(a))};
+$('rPrev').onclick=()=>{if(cs>1){dirty=true;openReader(cs-1,0,true)}};
+$('rNext').onclick=()=>{if(cs<114){dirty=true;openReader(cs+1,0,true)}};
+rb.addEventListener('scroll',()=>{if(Date.now()>ignoreUntil)dirty=true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&dirty)savePos()});
+function backStep(){
+  if(rd.classList.contains('open')){closeReader();return true}
+  if($('editor').classList.contains('open')){setBrush(null);closeEditor();return true}
+  if($('trashView').classList.contains('open')){closeTrash();return true}
+  if(tab!=='notes'){showTab('notes');return true}
+  return false;
+}
+function getApp(){
+  const C=window.Capacitor;if(!C)return null;
+  try{return (C.Plugins&&C.Plugins.App)||(C.registerPlugin&&C.registerPlugin('App'))}catch(e){return null}
+}
+const AppP=getApp();
+try{if(AppP&&AppP.addListener)AppP.addListener('backButton',()=>{if(!backStep())AppP.exitApp()})}catch(e){}
+if(!localStorage.getItem('bdiag')){
+  localStorage.setItem('bdiag','1');
+  setTimeout(()=>toast(AppP?'اختبار: زر الرجوع تحت تحكم التطبيق':'اختبار: زر الرجوع بالوضع الافتراضي'),2000);
+}
 })();

@@ -127,3 +127,11 @@ h1{margin:0;font-size:24px}
 .rnav button{display:flex;align-items:center;gap:4px;padding:8px 12px;border-radius:12px;background:var(--paper2);color:var(--ink);font-size:14px}
 .rnav button:disabled{opacity:.35}
 #rpos{color:var(--ink);font-size:13px;opacity:.8}
+#qlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#qlist .qh,#qlist .qres,#qlist .empty{grid-column:1/-1}
+.srow{gap:10px;padding:12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.smeta{min-width:0}
+.srow .sname{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .sinfo{font-size:12px}
+.sn{width:38px;height:38px}
+.sn::before,.sn::after{inset:6px}
