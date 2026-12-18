@@ -114,7 +114,6 @@ $('body').addEventListener('paste',e=>{
   e.preventDefault();
   document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));
 });
-$('body').addEventListener('input',()=>{if(!$('body').innerText.trim())$('body').innerHTML=''});
 const HL=['#fde047','#c98f05','#86efac','#7dd3fc','#f9a8d4','#fdba74','#c4b5fd','#fca5a5'];
 function applyBg(c){
   focusBody();

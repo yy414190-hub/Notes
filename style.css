@@ -183,3 +183,23 @@ h1{margin:0;font-size:24px}
 .chip i{width:10px;height:10px;border-radius:50%}
 .fact{display:flex;gap:8px;margin-top:10px}
 .btn.gray{background:var(--line);color:var(--text)}
+table.tb{border-collapse:collapse;width:100%;margin:8px 0;table-layout:fixed;font-size:15px;color:inherit}
+table.tb td,table.tb th{padding:8px;vertical-align:top;word-break:break-word;min-width:36px}
+table.tb th{font-weight:bold}
+.tb.t1 td,.tb.t1 th{border:1px solid var(--muted)}
+.tb.t2 td,.tb.t2 th{border:1px solid var(--line)}
+.tb.t2 th{background:rgba(127,127,127,.25)}
+.tb.t2 tr:nth-child(even) td{background:rgba(127,127,127,.12)}
+.tb.t3 td{border:1px solid var(--accent)}
+.tb.t3 th{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.tb.t4 td,.tb.t4 th{border:0;border-bottom:1px solid var(--line)}
+.tb.t4 th{border-bottom:2px solid var(--accent)}
+#tbdlg{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.5);display:none;align-items:flex-end}
+#tbdlg.open{display:flex}
+.step{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.step button{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:20px}
+.step b{min-width:26px;text-align:center;font-size:18px}
+.tpv{margin:8px 0;padding:8px;background:var(--card);border-radius:12px;pointer-events:none}
+.tpv table.tb{font-size:12px}
+.tbar{display:none}
+.tbar.show{display:flex}

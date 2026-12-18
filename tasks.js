@@ -137,7 +137,6 @@ function openForm(t,day){
   drawChips();fm.classList.add('open');
   if(!t)setTimeout(()=>$('fT').focus(),50);
 }
-function closeForm(){fm.classList.remove('open')}
 $('fS').onclick=()=>{
   const title=$('fT').value.trim();
   if(!title){toast('اكتب عنوان المهمة');return}
@@ -153,9 +152,27 @@ fm.onclick=e=>{if(e.target===fm)closeForm()};
 $('tAdd').onclick=()=>openForm(null);
 tp.querySelectorAll('.seg button').forEach(b=>{b.onclick=()=>{view=b.dataset.v;render()}});
 $('tCal').onclick=()=>{view=view==='cal'?'today':'cal';render()};
-window.extraBack=()=>{if(fm.classList.contains('open')){closeForm();return true}return false};
 const _st=showTab;
 showTab=function(t){_st(t);if(t==='tasks')render()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 render();
+const _of=openForm;
+openForm=function(t,day){_of(t,day);history.pushState({ui:'form'},'')};
+function closeFormNow(){fm.classList.remove('open')}
+function closeForm(){if(history.state&&history.state.ui==='form')history.back();else closeFormNow()}
+$('tCal').onclick=()=>{
+  if(view==='cal'){if(history.state&&history.state.ui==='cal')history.back();else{view='today';render()}}
+  else{view='cal';render();history.pushState({ui:'cal'},'')}
+};
+window.addEventListener('popstate',e=>{
+  if(fm.classList.contains('open')){closeFormNow();e.stopImmediatePropagation();return}
+  if(tab==='tasks'&&view==='cal'){view='today';render();e.stopImmediatePropagation()}
+},true);
+(window.backHooks=window.backHooks||[]).push(()=>{
+  if(fm.classList.contains('open')){closeFormNow();return true}
+  if(tab==='tasks'&&view==='cal'){view='today';render();return true}
+  return false;
+});
+const _st2=showTab;
+showTab=function(t){if(t!=='tasks'&&view==='cal')view='today';_st2(t)};
 })();
