@@ -3,7 +3,7 @@ const tp=$('tasksPage');
 let tasks=[];
 try{tasks=JSON.parse(localStorage.getItem('tasks')||'[]')}catch(e){tasks=[]}
 let view='today',cal=new Date(),selDay=null,editing=null,pri=0,rep='none';
-const save=()=>localStorage.setItem('tasks',JSON.stringify(tasks));
+const save=()=>{localStorage.setItem('tasks',JSON.stringify(tasks));if(window.syncReminders)window.syncReminders()};
 const uid=()=>Math.random().toString(36).slice(2);
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const PRI=[['بدون','#9aa0a6'],['منخفضة','#22c55e'],['متوسطة','#f97316'],['عالية','#ef4444']];
@@ -66,6 +66,7 @@ function taskEl(t){
   if(t.time)ps.push(fmtT(t.time));
   if(t.rep==='daily')ps.push('يومي');
   if(t.rep==='weekly')ps.push('أسبوعي');
+  if(t.remind!==undefined&&t.remind!=='')ps.push('تنبيه');
   if(ps.length){const m=document.createElement('div');m.className='tmeta';m.textContent=ps.join(' • ');b.append(m)}
   if(t.note){const n=document.createElement('div');n.className='tnote';n.textContent=t.note;b.append(n)}
   d.append(c,b);d.onclick=()=>openForm(t);
@@ -137,15 +138,6 @@ function openForm(t,day){
   drawChips();fm.classList.add('open');
   if(!t)setTimeout(()=>$('fT').focus(),50);
 }
-$('fS').onclick=()=>{
-  const title=$('fT').value.trim();
-  if(!title){toast('اكتب عنوان المهمة');return}
-  let date=$('fD').value;
-  if(!date&&($('fH').value||rep!=='none'))date=todayS();
-  const o={title:title,note:$('fN').value.trim(),date:date,time:$('fH').value,pri:pri,rep:rep};
-  if(editing)Object.assign(editing,o);else tasks.push(Object.assign({id:uid(),done:false},o));
-  save();closeForm();render();toast('تم الحفظ');
-};
 $('fC').onclick=closeForm;
 $('fX').onclick=()=>{if(editing&&confirm('حذف هذه المهمة؟')){tasks=tasks.filter(t=>t!==editing);save();closeForm();render()}};
 fm.onclick=e=>{if(e.target===fm)closeForm()};
@@ -175,4 +167,27 @@ window.addEventListener('popstate',e=>{
 });
 const _st2=showTab;
 showTab=function(t){if(t!=='tasks'&&view==='cal')view='today';_st2(t)};
+let rem='';
+const REM=[['','بدون'],['0','في الموعد'],['10','قبل ١٠ دقائق'],['60','قبل ساعة'],['1440','قبل يوم']];
+const rlb=document.createElement('div');rlb.className='flbl';rlb.textContent='التنبيه (اختياري)';
+const rrow=document.createElement('div');rrow.id='fRem';rrow.className='chips';
+$('fR').after(rlb,rrow);
+function drawRem(){
+  rrow.innerHTML='';
+  REM.forEach(x=>{const b=document.createElement('button');b.className='chip'+(x[0]===rem?' on':'');b.textContent=x[1];b.onclick=()=>{rem=x[0];drawRem()};rrow.append(b)});
+}
+const _of2=openForm;
+openForm=function(t,day){_of2(t,day);rem=(t&&t.remind!==undefined&&t.remind!=='')?String(t.remind):'';drawRem()};
+$('fS').onclick=()=>{
+  const title=$('fT').value.trim();
+  if(!title){toast('اكتب عنوان المهمة');return}
+  let date=$('fD').value,time=$('fH').value;
+  if(rem!==''){if(!date)date=todayS();if(!time)time='09:00'}
+  else if(!date&&(time||rep!=='none'))date=todayS();
+  const o={title:title,note:$('fN').value.trim(),date:date,time:time,pri:pri,rep:rep,remind:rem};
+  if(editing)Object.assign(editing,o);else tasks.push(Object.assign({id:uid(),done:false},o));
+  save();closeForm();render();
+  if(rem!=='')window.ensureNotif&&window.ensureNotif();else toast('تم الحفظ');
+};
+window.getTasks=()=>tasks;
 })();

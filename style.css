@@ -203,3 +203,38 @@ table.tb th{font-weight:bold}
 .tpv table.tb{font-size:12px}
 .tbar{display:none}
 .tbar.show{display:flex}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 8px;margin-top:24px}
+.hitem{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;color:inherit}
+.hcirc{width:78px;height:78px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.hitem:active .hcirc{transform:scale(.96)}
+.hcirc svg{width:34px;height:34px}
+.hlbl{font-size:15px;text-align:center;line-height:1.4}
+.subhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.subhead h1{margin:0}
+.ov{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.5);display:none;align-items:flex-end}
+.ov.open{display:flex}
+.wring{position:relative;width:230px;height:230px;margin:8px auto 4px}
+.wring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.wring .tr{stroke:var(--line)}
+.wring .pr{stroke:var(--accent);transition:stroke-dashoffset .6s}
+.wmid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wmid b{font-size:56px;line-height:1.1}
+.wmid span{color:var(--muted);font-size:15px;margin-top:4px}
+.wclock{text-align:center;font-size:22px;letter-spacing:1px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.wnext{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 14px;line-height:1.7}
+.wstats{display:flex;gap:10px;margin-bottom:12px}
+.wst{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.wst b{display:block;font-size:20px}
+.wst span{color:var(--muted);font-size:12px}
+.wreason{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;cursor:pointer;line-height:1.7}
+.wreason small{display:block;color:var(--muted);margin-bottom:4px}
+.wms{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.wm{padding:6px 12px;border-radius:16px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.wm.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.wact{display:flex;flex-direction:column;gap:8px}
+.wact .btn{padding:12px;font-size:15px;text-align:center}
+.wtxt{line-height:1.8;margin:0 0 12px}
+.breath{width:140px;height:140px;border-radius:50%;background:var(--accent);opacity:.3;margin:12px auto;animation:br 10s ease-in-out infinite}
+@keyframes br{0%{transform:scale(.6)}40%{transform:scale(1)}100%{transform:scale(.6)}}
+.wtips{margin:8px 0;padding-inline-start:20px;line-height:1.9;font-size:15px}
+.wtimer{text-align:center;font-size:28px;margin:8px 0;font-variant-numeric:tabular-nums}
