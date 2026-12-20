@@ -238,3 +238,41 @@ table.tb th{font-weight:bold}
 @keyframes br{0%{transform:scale(.6)}40%{transform:scale(1)}100%{transform:scale(.6)}}
 .wtips{margin:8px 0;padding-inline-start:20px;line-height:1.9;font-size:15px}
 .wtimer{text-align:center;font-size:28px;margin:8px 0;font-variant-numeric:tabular-nums}
+.wa-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.wa-top h1{margin:0;flex:1}
+.wa-ring{position:relative;width:250px;height:250px;margin:18px auto 6px}
+.wa-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.wa-ring .tr{stroke:var(--line)}
+.wa-ring .pr{stroke:var(--accent);transition:stroke-dashoffset .8s}
+.wa-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wa-mid b{font-size:68px;font-weight:300;line-height:1}
+.wa-mid span{color:var(--muted);font-size:16px;margin-top:6px}
+.wa-clock{text-align:center;color:var(--muted);font-size:17px;font-variant-numeric:tabular-nums;margin-top:6px}
+.wa-goal{text-align:center;font-size:14px;margin-top:10px}
+.wa-meta{text-align:center;color:var(--muted);font-size:13px;margin-top:18px;min-height:18px}
+.wa-cta{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+.wa-btn{width:100%;padding:15px;border-radius:16px;background:var(--accent);color:#fff;font-size:16px;font-weight:bold}
+.wa-link{padding:10px;color:var(--muted);font-size:14px}
+.menu{display:flex;flex-direction:column}
+.menu button{padding:15px 4px;text-align:start;font-size:16px;border-bottom:1px solid var(--line)}
+.menu button:last-child{border-bottom:0}
+.menu .red{color:#ef4444}
+.hist{max-height:50vh;overflow-y:auto}
+.hist div{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.hist small{color:var(--muted)}
+.qb-stage{width:min(320px,86vw);margin:14px auto 6px}
+.qb-stage svg{width:100%;height:auto;display:block}
+.qd .ring{fill:none;stroke:var(--line);stroke-width:2}
+.qd line{stroke:var(--muted)}
+.qd .gold{stroke:#c9a24a}
+.qd text{fill:var(--text);font-size:20px;font-weight:bold;text-anchor:middle}
+.qd text.n{fill:#ef4444}
+.qb-ok .ring{stroke:#22c55e;stroke-width:6}
+.qb-msg{text-align:center;font-size:16px;min-height:26px;margin:8px 0 14px}
+.qb-msg.ok{color:#22c55e;font-weight:bold}
+.qb-cards{display:flex;gap:10px;margin-bottom:12px}
+.qb-card{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.qb-card b{display:block;font-size:20px}
+.qb-card span{color:var(--muted);font-size:12px}
+.qb-tip{color:var(--muted);font-size:13px;line-height:1.8;text-align:center;margin:8px 8px 14px}
+.qb-btn{width:100%;padding:12px}

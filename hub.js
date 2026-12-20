@@ -7,6 +7,7 @@ const ITEMS=[
 ['philo','الفلسفة',ic('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>')],
 ['wai','واعي',ic('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')],
 ['seera1','السيرة النبوية',ic('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>')],
+['qibla','اتجاه القبلة',ic('<circle cx="12" cy="12" r="9"/><path d="M16 8l-2.2 5.8L8 16l2.2-5.8z"/>')]
 ];
 let cur='hub';
 const main=document.createElement('div');main.id='qMain';
@@ -40,14 +41,6 @@ ITEMS.forEach(x=>{
 });
 hub.append(grid);
 bb.onclick=closeSub;sb.onclick=closeSub;
-function show(v){
-  cur=v;
-  hub.style.display=v==='hub'?'':'none';
-  main.style.display=v==='quran'?'':'none';
-  const wp=document.getElementById('qWai');
-  if(wp)wp.style.display=v==='wai'?'':'none';
-  sub.style.display=(v!=='hub'&&v!=='quran'&&v!=='wai')?'':'none';
-}
 window.addEventListener('popstate',e=>{if(cur!=='hub'&&tab==='quran'&&!document.querySelector('.ov.open')){closeSubNow();e.stopImmediatePropagation()}},true);
 (window.backHooks=window.backHooks||[]).push(()=>{
   if(document.querySelector('.ov.open'))return false;
@@ -60,5 +53,14 @@ showTab=function(t){if(t!=='quran')show('hub');_st3(t)};
 const _gt=goTab;
 goTab=function(t){if(t==='quran'&&tab==='quran'&&cur!=='hub'&&!$('reader').classList.contains('open')&&!document.querySelector('.ov.open')){closeSub();return}_gt(t)};
 window.hubBack=closeSub;
+function show(v){
+  cur=v;
+  hub.style.display=v==='hub'?'':'none';
+  main.style.display=v==='quran'?'':'none';
+  let known=v==='hub'||v==='quran';
+  document.querySelectorAll('#quranPage>.qpage').forEach(p=>{const on=p.dataset.id===v;p.style.display=on?'':'none';if(on)known=true});
+  sub.style.display=known?'none':'';
+  document.dispatchEvent(new CustomEvent('hubpage',{detail:v}));
+}
 show('hub');
 })();
