@@ -5,11 +5,11 @@ const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const pad=n=>String(n).padStart(2,'0');
 const key=t=>{const d=new Date(t==null?Date.now():t);return d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())};
 const dw=n=>n===1?'يوم واحد':n===2?'يومان':n>=3&&n<=10?ar(n)+' أيام':ar(n)+' يومًا';
-const FLAME='<svg width="24" height="24" viewBox="0 0 24 24" fill="#f97316"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>';
-const CHK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
-const HEM='<path d="M96 30C70 22 46 36 44 62 30 70 28 94 40 106 32 122 40 140 56 146 62 158 80 162 96 154z"/>';
-const RAYS='<path d="M22 48l16 10M12 92h22M22 136l16-10" stroke="var(--w2)" stroke-width="10" stroke-linecap="round" fill="none"/>';
-const BRAIN='<svg viewBox="0 0 200 210" fill="var(--w2)">'+HEM+'<g transform="translate(200 0) scale(-1 1)">'+HEM+'</g>'+RAYS+'<g transform="translate(200 0) scale(-1 1)">'+RAYS+'</g><path d="M70 164h60v14a12 12 0 0 1-12 12H82a12 12 0 0 1-12-12zM84 194h32v4a8 8 0 0 1-8 8H92a8 8 0 0 1-8-8z"/></svg>';
+const FLAME='<svg width="17" height="17" viewBox="0 0 24 24" fill="#f4511e"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>';
+const CHK='<svg width="24" height="24" viewBox="0 0 24 24" fill="rgba(255,255,255,.28)" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none"/></svg>';
+const HEM='<rect x="258" y="310" width="90" height="125" rx="40"/><circle cx="254" cy="404" r="40"/><circle cx="249" cy="480" r="40"/><circle cx="253" cy="556" r="40"/><rect x="258" y="555" width="90" height="82" rx="38"/><rect x="250" y="390" width="100" height="190"/>';
+const RAYS='<path d="M168 384L190 397M155 473H177M168 562L190 549" stroke="var(--w2)" stroke-width="26" stroke-linecap="round" fill="none"/>';
+const BRAIN='<svg viewBox="140 305 420 425" fill="var(--w2)"><defs><clipPath id="wxc"><rect x="0" y="0" width="337" height="800"/></clipPath><mask id="wxm"><rect x="0" y="0" width="800" height="800" fill="#fff"/><path d="M340 478H312Q298 478 298 462M360 478H388Q402 478 402 462" stroke="#000" stroke-width="20" stroke-linecap="round" fill="none"/></mask></defs><g mask="url(#wxm)"><g clip-path="url(#wxc)">'+HEM+'</g><g transform="translate(700 0) scale(-1 1)"><g clip-path="url(#wxc)">'+HEM+'</g></g></g>'+RAYS+'<g transform="translate(700 0) scale(-1 1)">'+RAYS+'</g><path d="M282 625H418V665A30 30 0 0 1 388 695H312A30 30 0 0 1 282 665Z"/><path d="M306 703H394V712A15 15 0 0 1 379 727H321A15 15 0 0 1 306 712Z"/></svg>';
 let S={start:null,best:0,resets:0,hist:[],reason:'',days:{},rs:[],lock:''};
 try{const v=JSON.parse(localStorage.getItem('wai')||'{}');if(v&&typeof v==='object')S=Object.assign(S,v)}catch(e){}
 S.hist=(Array.isArray(S.hist)?S.hist:[]).filter(x=>x&&typeof x.s==='number'&&typeof x.e==='number'&&x.e>=x.s);
@@ -36,7 +36,7 @@ return o;
 const w=document.createElement('div');
 w.id='qWai';w.className='qpage wx';w.dataset.id='wai';w.style.display='none';
 w.innerHTML='<div class="wx-top"><button class="icon" id="wBack" aria-label="رجوع"></button><h1>واعي</h1><button class="icon" id="wMenu" aria-label="المزيد"></button></div>'
-+'<div class="wx-cards"><button class="wx-card" id="wxS"><span>البداية</span><b id="wxD">—</b></button><div class="wx-card wx-fl">'+FLAME+'<b id="wxF">٠</b></div></div>'
++'<div class="wx-cards"><button class="wx-card" id="wxS"><span class="wx-bd"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#1ba5ad"/><path d="M7 7l12 12M19 7L7 19" stroke="#ffd966" stroke-width="2.4" stroke-linecap="round"/><path d="M6 10l4-4M20 10l-4-4" stroke="#e8f7f8" stroke-width="2" stroke-linecap="round"/></svg></span><span class="wx-tx"><small>البداية</small><b id="wxD">—</b></span></button><div class="wx-card wx-fl">'+FLAME+'<b id="wxF">0</b></div></div>'
 +'<div id="wxC"><div class="wx-brain">'+BRAIN+'</div><span class="wx-u" id="wxU"></span><div class="wx-n"><b id="wxN">0</b></div></div>'
 +'<div class="wx-goal" id="wxG"></div><div class="wx-dots" id="wxDots"></div><div id="wCta"></div><div class="wx-meta" id="wxM"></div>';
 $('quranPage').append(w);
@@ -156,7 +156,7 @@ $('wMenu').onclick=openMenu;
 function render(){
 const has=S.start!=null,st=S.days[key()],c=$('wCta');
 $('wxD').textContent=has?key(S.start):'—';
-$('wxF').textContent=ar(streak());
+$('wxF').textContent=String(streak());
 const d=has?(Date.now()-S.start)/DAY:0,nx=MS.find(x=>x>d);
 $('wxG').textContent=!has?'ابدأ رحلتك لتبدأ العدّ':nx?'الهدف القادم: '+dw(nx):'تجاوزت كل الأهداف، استمر';
 c.innerHTML='';
@@ -181,6 +181,6 @@ $('wxU').textContent=UN[U][0];
 $('wxN').textContent=String(Math.floor(ms/UN[U][1]));
 Array.from(dots.children).forEach((b,i)=>{b.className=i===U?'on':''});
 }
-document.addEventListener('hubpage',e=>{if(e.detail==='wai')render()});
+document.addEventListener('hubpage',e=>{document.body.classList.toggle('wxbg',e.detail==='wai');if(e.detail==='wai')render()});
 setInterval(tick,1000);
 })();
