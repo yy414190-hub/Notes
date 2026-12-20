@@ -8,8 +8,8 @@ trash:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="curre
 const $=id=>document.getElementById(id);
 const DAY=86400000,KEEP=60;
 const uid=()=>Math.random().toString(36).slice(2);
-let notes=JSON.parse(localStorage.getItem('notes')||'[]').map(n=>typeof n==='string'?{id:uid(),title:'',body:n,time:Date.now()}:n);
-let trash=JSON.parse(localStorage.getItem('trash')||'[]');
+let notes=jget('notes',[]).map(n=>typeof n==='string'?{id:uid(),title:'',body:n,time:Date.now()}:n).map(cleanNote).filter(Boolean);
+let trash=jget('trash',[]).map(cleanNote).filter(Boolean);
 let cur=null,timer=null,tt=null;
 function save(){localStorage.setItem('notes',JSON.stringify(notes));localStorage.setItem('trash',JSON.stringify(trash))}
 function purge(){const lim=Date.now()-KEEP*DAY;trash=trash.filter(t=>t.deletedAt>lim);save()}
@@ -83,7 +83,7 @@ purge();updateBadge();
 function openNote(id){
   cur=notes.find(n=>n.id===id);sel=null;
   $('title').value=cur.title;
-  if(cur.html)$('body').innerHTML=cur.html;else $('body').textContent=cur.body;
+  if(cur.html)$('body').innerHTML=cleanHTML(cur.html);else $('body').textContent=cur.body;
   $('status').textContent='';
   $('editor').classList.add('open');
 }
@@ -252,7 +252,7 @@ function render(){
     h.onclick=()=>{d.classList.toggle('open');if(d.classList.contains('open'))openIds.add(n.id);else openIds.delete(n.id)};
     const cb=document.createElement('div');cb.className='cbody';
     const tx=document.createElement('div');tx.className='ctext';
-    if(n.html)tx.innerHTML=n.html;else tx.textContent=n.body;
+    if(n.html)tx.innerHTML=cleanHTML(n.html);else tx.textContent=n.body;
     const s=document.createElement('small');s.textContent=fmt(n.time);
     const a=document.createElement('div');a.className='acts';
     const e=document.createElement('button');e.className='btn';e.textContent='تعديل';e.onclick=()=>openNote(n.id);

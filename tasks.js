@@ -2,6 +2,7 @@
 const tp=$('tasksPage');
 let tasks=[];
 try{tasks=JSON.parse(localStorage.getItem('tasks')||'[]')}catch(e){tasks=[]}
+tasks=(Array.isArray(tasks)?tasks:[]).filter(t=>t&&typeof t==='object'&&typeof t.title==='string').map(t=>Object.assign({},t,{title:t.title.slice(0,500),note:String(t.note||'').slice(0,5000),pri:[0,1,2,3].indexOf(+t.pri)>=0?+t.pri:0,rep:['none','daily','weekly'].indexOf(t.rep)>=0?t.rep:'none',date:/^\d{4}-\d{2}-\d{2}$/.test(t.date||'')?t.date:'',time:/^\d{2}:\d{2}$/.test(t.time||'')?t.time:'',remind:(t.remind===undefined||['','0','10','60','1440'].indexOf(String(t.remind))>=0)?t.remind:''}));
 let view='today',cal=new Date(),selDay=null,editing=null,pri=0,rep='none';
 const save=()=>{localStorage.setItem('tasks',JSON.stringify(tasks));if(window.syncReminders)window.syncReminders()};
 const uid=()=>Math.random().toString(36).slice(2);

@@ -94,4 +94,9 @@ bar.addEventListener('mousedown',e=>e.preventDefault());
 $('tools2').after(bar);
 document.addEventListener('selectionchange',()=>{bar.classList.toggle('show',!!cellOf())});
 $('body').addEventListener('input',()=>{const b=$('body');if(!b.innerText.trim()&&!b.querySelector('table'))b.innerHTML=''});
+const _ce=closeEditor;
+closeEditor=function(){
+  if(cur&&$('body').querySelector('table')&&!$('title').value.trim()&&!$('body').innerText.trim())$('title').value='جدول';
+  _ce();
+};
 })();

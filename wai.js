@@ -4,6 +4,10 @@ const pad=n=>String(n).padStart(2,'0');
 const DAY=86400000,MS=[1,3,7,14,30,60,90,180,365],CIR=678.6;
 let S={start:null,best:0,resets:0,hist:[],reason:''};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem('wai')||'{}'))}catch(e){}
+S.start=(typeof S.start==='number'&&S.start>0)?S.start:null;
+S.best=+S.best>0?+S.best:0;S.resets=+S.resets>0?Math.floor(+S.resets):0;
+S.hist=(Array.isArray(S.hist)?S.hist:[]).filter(x=>x&&typeof x.s==='number'&&typeof x.e==='number'&&x.e>=x.s);
+S.reason=String(S.reason||'').slice(0,2000);
 const save=()=>localStorage.setItem('wai',JSON.stringify(S));
 const dw=n=>n>=3&&n<=10?'أيام':'يوماً';
 const fd=n=>n===1?'يوم واحد':n===2?'يومان':ar(n)+' '+dw(n);
