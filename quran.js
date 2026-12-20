@@ -227,6 +227,7 @@ function getApp(){
   const C=window.Capacitor;if(!C)return null;
   try{return (C.Plugins&&C.Plugins.App)||(C.registerPlugin&&C.registerPlugin('App'))}catch(e){return null}
 }
+window.__backStep=backStep;
 const AppP=getApp();
 try{if(AppP&&AppP.addListener)AppP.addListener('backButton',()=>{if(!backStep())AppP.exitApp()})}catch(e){}
 if(!localStorage.getItem('bdiag')){

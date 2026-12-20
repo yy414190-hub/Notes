@@ -276,3 +276,28 @@ table.tb th{font-weight:bold}
 .qb-card span{color:var(--muted);font-size:12px}
 .qb-tip{color:var(--muted);font-size:13px;line-height:1.8;text-align:center;margin:8px 8px 14px}
 .qb-btn{width:100%;padding:12px}
+.wx{--w1:#1ec4cf;--w2:#c3eef1;--w3:#eaf7f8;--w4:#0f5a63}
+[data-theme="dark"] .wx{--w2:#164b52;--w3:#10272b;--w4:#8be3ea}
+.wx-top{display:flex;align-items:center;gap:10px}
+.wx-top h1{margin:0;flex:1}
+.wx-cards{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+.wx-card{background:var(--card);border-radius:16px;padding:10px 16px;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:2px;text-align:start}
+.wx-card span{font-size:13px;color:var(--muted)}
+.wx-card b{font-size:18px;color:var(--w4);font-variant-numeric:tabular-nums}
+.wx-fl{align-items:center;justify-content:center;min-width:58px}
+.wx-brain{width:min(240px,62vw);margin:4px auto 0}
+.wx-brain svg{width:100%;height:auto;display:block}
+.wx-u{display:block;width:max-content;margin:6px auto 0;background:var(--w2);color:var(--w1);font-size:28px;font-weight:bold;padding:10px 26px;border-radius:16px}
+.wx-n{margin-top:14px;border:3px solid var(--w2);border-radius:40px;background:repeating-radial-gradient(circle at 50% 0,transparent 0 14px,rgba(30,196,207,.12) 14px 16px),var(--w3)}
+.wx-n b{display:block;text-align:center;font-size:44px;padding:16px 0;font-variant-numeric:tabular-nums}
+.wx-goal{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
+.wx-dots{display:flex;justify-content:center;gap:14px;direction:ltr;margin:18px 0 20px}
+.wx-dots button{width:22px;height:22px;border-radius:50%;border:3px solid var(--w1);padding:0}
+.wx-dots button.on{background:var(--w1)}
+#wCta{display:flex;flex-direction:column;gap:6px}
+.wx-main{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:30px;background:var(--w1);color:#fff;font-size:20px;font-weight:bold}
+.wx-main.done{background:var(--w2);color:var(--w4)}
+.wx-link{padding:12px;color:var(--muted);font-size:15px}
+.wx-meta{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 24px;min-height:18px}
+.dayopt{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+#dWin{background:#1ec4cf}
