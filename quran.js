@@ -24,7 +24,7 @@ async function loadQ(){
 }
 qp.innerHTML='<h1>القرآن الكريم</h1><div id="lastRead"></div><input id="qsearch" placeholder="ابحث عن سورة أو آية..."><div id="qlist"></div><p class="credit">نص القرآن: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil.net</a> · الخط: Scheherazade New</p>';
 const rd=document.createElement('div');rd.id='reader';
-rd.innerHTML='<div class="bar"><button class="icon" id="readerBack" aria-label="back"></button><h2 id="rtitle"></h2><div class="fsz"><button class="icon" id="fMinus"><span style="font-size:14px">A</span></button><button class="icon" id="fPlus"><span style="font-size:22px">A</span></button></div></div><div id="rbody"></div>';
+rd.innerHTML='<div class="bar"><button class="icon" id="readerBack" aria-label="back"></button><h2 id="rtitle"></h2><div class="fsz"><button class="icon" id="fMinus"><span style="font-size:calc(14px*var(--fs,1))">A</span></button><button class="icon" id="fPlus"><span style="font-size:calc(22px*var(--fs,1))">A</span></button></div></div><div id="rbody"></div>';
 document.body.append(rd);
 $('readerBack').innerHTML=I.back;
 function renderQ(){
