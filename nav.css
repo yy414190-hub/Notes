@@ -1,0 +1,18 @@
+.nav{display:none!important}
+.nav2{position:fixed;bottom:12px;left:16px;right:16px;max-width:568px;margin:0 auto;height:66px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh2,0 4px 16px rgba(0,0,0,.2));display:flex;padding:6px;gap:4px;z-index:5}
+.n2-pill{position:absolute;top:6px;bottom:6px;left:0;border-radius:20px;background:color-mix(in srgb,var(--accent) 14%,transparent);transition:transform .38s var(--spring),width .3s var(--ease);pointer-events:none}
+.n2b{position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:20px;color:var(--muted);transition:color .2s,transform .14s var(--ease)}
+.n2b span{font-size:11px;font-weight:500}
+.n2b:active{transform:scale(.94)}
+.n2b.on{color:var(--accent)}
+.n2b.on span{font-weight:700}
+.n2b.on svg{animation:navPop .38s cubic-bezier(.3,1.7,.5,1)}
+.fab2{position:fixed;bottom:96px;inset-inline-end:20px;width:56px;height:56px;border-radius:20px;overflow:hidden;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 45%,transparent);z-index:6;transform:scale(0) rotate(-90deg);opacity:0;pointer-events:none;transition:transform .35s var(--spring),opacity .2s}
+.fab2[data-mode="note"],.fab2[data-mode="task"]{transform:none;opacity:1;pointer-events:auto}
+.fab2[data-mode="note"]:active,.fab2[data-mode="task"]:active{transform:scale(.92)}
+@keyframes eFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.empty{padding:48px 24px;line-height:1.9;font-size:15px}
+.empty::before{content:'';display:block;width:72px;height:72px;margin:0 auto 14px;background:var(--accent);opacity:.5;-webkit-mask:url(e-notes.svg) center/contain no-repeat;mask:url(e-notes.svg) center/contain no-repeat;animation:eFloat 3.2s ease-in-out infinite}
+#tasksPage .empty::before{-webkit-mask-image:url(e-tasks.svg);mask-image:url(e-tasks.svg)}
+#qlist .empty::before{-webkit-mask-image:url(e-book.svg);mask-image:url(e-book.svg)}
+#trashList .empty::before{-webkit-mask-image:url(e-trash.svg);mask-image:url(e-trash.svg)}

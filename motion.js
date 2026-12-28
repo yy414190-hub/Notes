@@ -1,7 +1,7 @@
 (function(){
 var de=document.documentElement;
 document.addEventListener('hubpage',function(e){de.style.setProperty('--dx',e.detail==='hub'?'24px':'-24px')});
-var SEL='.btn,.navb,#fab,.wx-main';
+var SEL='.btn,.navb,.n2b,.fab2,.wx-main';
 document.addEventListener('pointerdown',function(e){
 var t=e.target.closest&&e.target.closest(SEL);
 if(!t||t.disabled)return;
