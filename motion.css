@@ -1,0 +1,38 @@
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.2,.9,.25,1)}
+*{-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior-y:none}
+button,.btn,.navb,.chip,.card{touch-action:manipulation}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page.show{animation:pgIn .3s var(--ease) backwards}
+@keyframes subIn{from{opacity:0;transform:translateX(var(--dx,-24px))}to{opacity:1;transform:none}}
+#quranPage>*{animation:subIn .28s var(--ease) backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.page.enter .card{animation:cardIn .4s var(--ease) backwards}
+.page.enter .card:nth-child(2){animation-delay:.04s}
+.page.enter .card:nth-child(3){animation-delay:.08s}
+.page.enter .card:nth-child(4){animation-delay:.12s}
+.page.enter .card:nth-child(5){animation-delay:.16s}
+.page.enter .card:nth-child(6){animation-delay:.2s}
+.page.enter .card:nth-child(n+7){animation-delay:.24s}
+@keyframes navPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.navb.on svg{animation:navPop .38s cubic-bezier(.3,1.7,.5,1)}
+.btn,.navb,#fab,.chip,.wx-main,.wx-card,.hcirc{transition:transform .14s var(--ease),background-color .2s,color .2s,opacity .2s}
+.btn:active,.navb:active,#fab:active,.chip:active,.wx-main:active,.wx-card:active,.hcirc:active{transform:scale(.95)}
+.btn,.navb,.wx-main{position:relative;overflow:hidden}
+#fab{overflow:hidden}
+.rp{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:rp .55s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+.ov,#tform{opacity:0;pointer-events:none;transition:opacity .28s var(--ease)}
+.ov,#tform{transition:opacity .28s var(--ease),display .3s allow-discrete}
+.ov.open,#tform.open{opacity:1;pointer-events:auto}
+.ov .fsheet,#tform .fsheet{transform:translateY(100%);transition:transform .3s var(--spring)}
+.ov.open .fsheet,#tform.open .fsheet{transform:none}
+#editor,#trashView,#reader{opacity:0;transform:translateY(18px);transition:opacity .25s var(--ease),transform .3s var(--ease)}
+#editor,#trashView,#reader{transition:opacity .25s var(--ease),transform .3s var(--ease),display .3s allow-discrete}
+#editor.open,#trashView.open,#reader.open{opacity:1;transform:none}
+@starting-style{
+.ov.open,#tform.open{opacity:0}
+.ov.open .fsheet,#tform.open .fsheet{transform:translateY(100%)}
+#editor.open,#trashView.open,#reader.open{opacity:0;transform:translateY(18px)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
