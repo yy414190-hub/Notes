@@ -1,0 +1,11 @@
+.lastcard{background:linear-gradient(135deg,var(--accent),#063f46)!important;color:#fff!important;border:0!important;border-radius:22px!important;padding:18px!important;box-shadow:0 8px 22px rgba(0,0,0,.25)!important}
+.lastcard *{color:#fff!important}
+.lastcard button{background:rgba(255,255,255,.18)!important;border:0!important;border-radius:20px!important;padding:8px 16px!important}
+#reader .pg{border:1.5px solid #c9a24a!important;border-radius:18px!important;outline:1px solid rgba(201,162,74,.45)!important;outline-offset:-7px!important;box-shadow:0 4px 18px rgba(0,0,0,.12)!important;background-image:none!important}
+#reader .sbanner{background:linear-gradient(90deg,transparent,rgba(201,162,74,.22),transparent)!important;border:0!important;border-top:1px solid #c9a24a!important;border-bottom:1px solid #c9a24a!important;border-radius:0!important;box-shadow:none!important;padding:10px!important;text-align:center!important}
+#reader .bsm{text-align:center!important;margin:14px 0!important}
+#lastRead .lastcard{position:fixed!important;bottom:96px;inset-inline-end:20px;width:56px!important;height:56px!important;margin:0!important;padding:0!important;border-radius:20px!important;z-index:4;display:flex!important;align-items:center;justify-content:center;overflow:visible!important}
+#lastRead .lastcard span{display:none!important}
+#lastRead .lastcard::before{content:'';width:28px;height:28px;background:#fff;-webkit-mask:url(e-book.svg) center/contain no-repeat;mask:url(e-book.svg) center/contain no-repeat}
+#lastRead .lastcard .lx{position:absolute;top:-7px;inset-inline-start:-7px;width:22px;height:22px;padding:0!important;border-radius:50%!important;background:#444!important;font-size:11px;line-height:22px}
+#lastRead .lastcard .lx{display:none!important}
