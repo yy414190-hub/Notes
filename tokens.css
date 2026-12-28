@@ -1,0 +1,18 @@
+@font-face{font-family:'UiFont';src:url('Tajawal-Regular.ttf');font-weight:400;font-display:swap}
+@font-face{font-family:'UiFont';src:url('Tajawal-Medium.ttf');font-weight:500;font-display:swap}
+@font-face{font-family:'UiFont';src:url('Tajawal-Bold.ttf');font-weight:700;font-display:swap}
+:root{--font:'UiFont','Noto Sans Arabic',system-ui,sans-serif;--r-md:14px;--r-lg:18px;--r-xl:24px;--sh1:0 1px 3px rgba(0,0,0,.08);--sh2:0 4px 16px rgba(0,0,0,.12);--danger:#e5484d;--ok:#18a058;--warn:#e08a00}
+[data-theme="dark"]{--danger:#f0686c;--ok:#34c47a;--warn:#f0a33a;--sh1:0 1px 3px rgba(0,0,0,.4);--sh2:0 4px 16px rgba(0,0,0,.5)}
+body,button,input,textarea,select{font-family:var(--font)}
+body{line-height:1.55;accent-color:var(--accent)}
+h1{font-size:24px;font-weight:700;line-height:1.3}
+h3{font-size:17px;font-weight:700}
+b,strong{font-weight:700}
+::selection{background:color-mix(in srgb,var(--accent) 28%,transparent)}
+input,textarea{caret-color:var(--accent);transition:border-color .2s,box-shadow .2s}
+.fsheet input:focus,.fsheet textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.card{border-radius:var(--r-lg);box-shadow:var(--sh1)}
+.btn{border-radius:var(--r-md);font-weight:500}
+.btn.red{background:var(--danger)}
+.fsheet{border-radius:var(--r-xl) var(--r-xl) 0 0}
+.nav{border-radius:26px;box-shadow:var(--sh2)}
