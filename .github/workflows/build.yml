@@ -33,7 +33,7 @@ jobs:
           npx cap sync android
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease
+          bash "$GITHUB_WORKSPACE/mkicon.sh" "$GITHUB_WORKSPACE" && ./gradlew assembleRelease
           cd ..
           export KEY_PASS=$(printf %s "$KEY_PASS" | tr -cd '0-9a-f')
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in notes.p12.enc -out notes.p12 -pass env:KEY_PASS
