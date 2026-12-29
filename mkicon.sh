@@ -1,4 +1,5 @@
 set -e
+command -v convert >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick; }
 I="$1/icon.png"; R="$1/android/app/src/main/res"
 for x in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
  IFS=: read d a b <<< "$x"; m="$R/mipmap-$d"; mkdir -p "$m"
