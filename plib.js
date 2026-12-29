@@ -8,6 +8,7 @@ function el(h){var d=document.createElement('div');d.innerHTML=h;var e=d.firstCh
 var L=el('<div class="pl"><div class="plh"><button>رجوع</button><b>مكتبة الفلسفة</b><button>+ كتاب</button></div><div id="plg"></div></div>');
 var R=el('<div class="pl"><div class="plh"><button>رجوع</button><b></b><button>تكبير</button></div><div id="prs"></div></div>');
 var g=L.querySelector('#plg'),S=R.querySelector('#prs'),T=R.querySelector('b'),doc,io,book,zoom=1;
+var CAT='';window.openShelf=function(c,t){CAT=c;L.querySelector('b').textContent=t;L.classList.add('open');draw()};
 var db=new Promise(function(ok,no){var r=indexedDB.open('books',1);r.onupgradeneeded=function(){r.result.createObjectStore('b',{keyPath:'id',autoIncrement:true})};r.onsuccess=function(){ok(r.result)};r.onerror=no});
 function tx(m,f){return db.then(function(d){return new Promise(function(ok,no){var t=d.transaction('b',m),r=f(t.objectStore('b'));t.oncomplete=function(){ok(r.result)};t.onerror=t.onabort=no})})}
 var Q=Promise.resolve();
@@ -21,13 +22,13 @@ function cover(k,i){
  }).catch(function(){});
 }
 function draw(){tx('readonly',function(s){return s.getAll()}).then(function(a){
- g.innerHTML=a.length?'':'<p>لا كتب بعد. اضغط «+ كتاب».</p>';
+ a=a.filter(function(k){return (k.cat||'')===CAT});g.innerHTML=a.length?'':'<p>لا كتب بعد. اضغط «+ كتاب».</p>';
  a.sort(function(x,y){return x.name.localeCompare(y.name,'ar',{numeric:true})}).forEach(function(k){var d=document.createElement('div'),x=document.createElement('button');d.className='plc';d.innerHTML='<i></i><span></span>';d.lastChild.textContent=k.name;cover(k,d.firstChild);x.textContent='حذف';
  x.onclick=function(e){e.stopPropagation();if(x.textContent==='حذف'){x.textContent='تأكيد الحذف';return}tx('readwrite',function(s){return s.delete(k.id)}).then(draw)};
  d.onclick=function(){read(k)};d.appendChild(x);g.appendChild(d)});
 })}
 var f=document.createElement('input');f.type='file';f.accept='application/pdf';f.multiple=true;
-f.onchange=function(){Promise.all(Array.from(f.files).map(function(x){return tx('readwrite',function(s){return s.add({name:x.name.replace(/\.pdf$/i,''),blob:x})})})).then(draw,function(){alert('تعذر حفظ الكتاب')});};
+f.onchange=function(){Promise.all(Array.from(f.files).map(function(x){return tx('readwrite',function(s){return s.add({name:x.name.replace(/\.pdf$/i,''),blob:x,cat:CAT})})})).then(draw,function(){alert('تعذر حفظ الكتاب')});};
 function render(d){
  if(d.firstChild||!doc)return;var cv=document.createElement('canvas');d.appendChild(cv);
  doc.getPage(+d.dataset.p).then(function(p){var w=S.clientWidth*zoom*Math.min(devicePixelRatio,2),v=p.getViewport({scale:w/p.getViewport({scale:1}).width});cv.width=v.width;cv.height=v.height;d.style.aspectRatio=v.width+'/'+v.height;p.render({canvasContext:cv.getContext('2d'),viewport:v})});
@@ -51,5 +52,5 @@ rb[0].onclick=shut;
 rb[1].onclick=function(){zoom=zoom===1?1.8:1;Array.from(S.children).forEach(function(d){d.style.width=zoom*100+'%';d.innerHTML='';io.unobserve(d);io.observe(d)})};
 (window.backHooks=window.backHooks||[]).unshift(function(){if(R.classList.contains('open')){shut();return true}if(L.classList.contains('open')){L.classList.remove('open');return true}return false});
 var q=document.getElementById('quranPage');
-if(q)q.addEventListener('click',function(e){for(var n=e.target,i=0;n&&n!==q&&i<3;n=n.parentElement,i++){var t=n.textContent.trim();if(t.length<20&&/فلسف/.test(t)){e.stopPropagation();L.classList.add('open');draw();return}}},true);
+if(q)q.addEventListener('click',function(e){for(var n=e.target,i=0;n&&n!==q&&i<3;n=n.parentElement,i++){var t=n.textContent.trim();if(t.length<20&&/فلسف/.test(t)){e.stopPropagation();window.openShelf('','مكتبة الفلسفة');return}}},true);
 })();
