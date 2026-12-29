@@ -17,14 +17,14 @@ function simple(){
  s.querySelectorAll('textarea').forEach(function(x){x.classList.add('tgone')});
  s.querySelectorAll('*').forEach(function(e){
   var t=e.textContent.trim();
-  if(!e.children.length&&/^(الأولوية|التكرار|التنبيه)/.test(t))e.classList.add('tgone');
+  if(!e.children.length&&/^(الأولوية|التنبيه)/.test(t))e.classList.add('tgone');
  });
- ['متوسطة','يومي','قبل ساعة'].forEach(function(t){var b=btn(t);if(b)b.parentElement.classList.add('tgone')});
+ ['متوسطة','قبل ساعة'].forEach(function(t){var b=btn(t);if(b)b.parentElement.classList.add('tgone')});
  var kids=Array.from(s.children);
  var end=kids.find(function(k){return k.contains(save)}),when=kids.find(function(k){return k.contains(date)});
  var more=document.getElementById('tmore');
  if(!more){more=document.createElement('button');more.id='tmore';more.type='button';more.textContent='⏰ ذكّرني';more.onclick=function(){form.classList.toggle('more')}}
- if(when&&end){when.classList.add('topt');s.insertBefore(more,when)}
+ if(when&&end){when.classList.add('topt');var rep=btn('يومي');if(rep){var r=rep.parentElement;r.classList.add('topt');if(r.previousElementSibling)r.previousElementSibling.classList.add('topt')}s.insertBefore(more,when)}
 }
 form.addEventListener('change',function(e){
  if(e.target.type!=='time')return;
