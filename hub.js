@@ -4,7 +4,7 @@ const ic=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const ITEMS=[
 ['quran','القرآن الكريم',I.book],
 ['duam','سور الدوام',ic('<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>')],
-['philo','الفلسفة',ic('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>')],
+['philo','المكتبة',ic('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>')],
 ['wai','واعي',ic('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')],
 ['seera1','السيرة النبوية',ic('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/>')],
 ['qibla','اتجاه القبلة',ic('<circle cx="12" cy="12" r="9"/><path d="M16 8l-2.2 5.8L8 16l2.2-5.8z"/>')]
