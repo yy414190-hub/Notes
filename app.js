@@ -241,12 +241,12 @@ function titleOf(n){return (n.title||'').trim()||(n.body||'').split('\n')[0].sli
 function render(){
   const q=$('search').value.trim().toLowerCase();
   const l=$('list');l.innerHTML='';
-  const f=notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(q)).sort((a,b)=>b.time-a.time);
+  const f=notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(q)).sort((a,b)=>(!!b.pinned-!!a.pinned)||b.time-a.time);
   if(!f.length){l.innerHTML='<div class="empty">'+(q?'لا توجد نتائج':'لا توجد ملاحظات بعد، اضغط + لإضافة أول ملاحظة')+'</div>';return}
   f.forEach(n=>{
     const d=document.createElement('div');d.className='card'+(openIds.has(n.id)?' open':'');
     const h=document.createElement('div');h.className='chead';
-    const t=document.createElement('span');t.className='ctitle';t.textContent=titleOf(n);
+    const t=document.createElement('span');t.className='ctitle';t.textContent=(n.pinned?'📌 ':'')+titleOf(n);
     const c=document.createElement('span');c.className='chev';c.innerHTML=I.chev;
     h.append(t,c);
     h.onclick=()=>{d.classList.toggle('open');if(d.classList.contains('open'))openIds.add(n.id);else openIds.delete(n.id)};
@@ -257,7 +257,9 @@ function render(){
     const a=document.createElement('div');a.className='acts';
     const e=document.createElement('button');e.className='btn';e.textContent='تعديل';e.onclick=()=>openNote(n.id);
     const x=document.createElement('button');x.className='btn red';x.textContent='حذف';x.onclick=()=>{toTrash(n);render()};
-    a.append(e,x);cb.append(tx,s,a);d.append(h,cb);l.append(d);
+    const p=document.createElement('button');p.className='btn';p.textContent=n.pinned?'إلغاء التثبيت':'تثبيت';
+    p.onclick=()=>{n.pinned=!n.pinned;save();render();toast(n.pinned?'ثُبّتت الملاحظة':'أُلغي التثبيت')};
+    a.append(e,p,x);cb.append(tx,s,a);d.append(h,cb);l.append(d);
   });
 }
 const SUPPORT_EMAIL='yy414190@gmail.com';

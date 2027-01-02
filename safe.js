@@ -36,6 +36,6 @@ window.jget=function(k,d){
 const S=x=>String(x==null?'':x);
 window.cleanNote=function(n){
   if(!n||typeof n!=='object')return null;
-  return {id:S(n.id||Math.random().toString(36).slice(2)),title:S(n.title),body:S(n.body),html:n.html?S(n.html):'',time:+n.time||Date.now(),deletedAt:n.deletedAt?+n.deletedAt:undefined};
+  return {id:S(n.id||Math.random().toString(36).slice(2)),title:S(n.title),body:S(n.body),html:n.html?S(n.html):'',time:+n.time||Date.now(),deletedAt:n.deletedAt?+n.deletedAt:undefined,pinned:n.pinned===true};
 };
 })();
