@@ -19,7 +19,8 @@ function fires(t){
   return out;
 }
 async function ensureChannel(){
-  try{await LN.createChannel({id:'tasks',name:'تنبيهات المهام',description:'تذكير بمواعيد المهام',importance:4,visibility:1,vibration:true})}catch(e){}
+  try{await LN.deleteChannel({id:'tasks'})}catch(e){}
+  try{await LN.createChannel({id:'tasks_private',name:'تنبيهات المهام',description:'تذكير بمواعيد المهام',importance:4,visibility:0,vibration:true})}catch(e){}
 }
 let busy=false,again=false;
 async function sync(){
@@ -38,7 +39,7 @@ async function sync(){
         const f=fires(t);if(!f.length)return;
         if(!t.nid){t.nid=1+Math.floor(Math.random()*30000000);ch=true}
         const m=+t.remind;
-        f.forEach((at,k)=>list.push({id:t.nid*64+k,title:t.title,body:bodyOf(t,m),channelId:'tasks',schedule:{at:new Date(at),allowWhileIdle:true}}));
+        f.forEach((at,k)=>list.push({id:t.nid*64+k,title:t.title,body:bodyOf(t,m),channelId:'tasks_private',schedule:{at:new Date(at),allowWhileIdle:true}}));
       });
       if(ch)localStorage.setItem('tasks',JSON.stringify(T));
       list.sort((a,b)=>a.schedule.at-b.schedule.at);
